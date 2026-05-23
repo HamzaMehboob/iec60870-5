@@ -1,0 +1,10 @@
+[workspace]
+resolver = "2"
+members = ["crates/iec60870"]
+
+[workspace.package]
+edition = "2021"
+rust-version = "1.74"
+license = "LicenseRef-Proprietary"
+authors = ["Core Embedded Labs"]
+repository = "https://example.com/your-org/iec60870"

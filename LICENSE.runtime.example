@@ -1,0 +1,95 @@
+# Runtime commercial license token (iec60870)
+
+This file documents the **signed license token** that unlocks production limits in
+the `iec60870` crate. It is separate from the repository **legal** terms in
+[`LICENSE`](LICENSE) (proprietary software agreement).
+
+## Wire format
+
+A valid token is one line, no whitespace:
+
+```text
+BASE64(payload_json) "." BASE64(ed25519_signature)
+```
+
+The JSON must deserialize to [`LicensePayload`](crates/iec60870/src/license.rs):
+
+| Field | Type | Meaning |
+|-------|------|---------|
+| `max_information_objects` | `u32` | Maximum points you may register |
+| `allowed_asdu_type_ids` | `[u8, ...]` | Permitted ASDU type identification octets |
+| `not_after` | ISO-8601 UTC or `null` | Optional expiry |
+| `customer_id` | string or omitted | Optional order / customer reference |
+
+Example payload (unsigned): [`license.payload.example.json`](license.payload.example.json).
+
+Placeholder token shape (not valid — replace after signing):
+
+```text
+eyJtYXhfaW5mb3JtYXRpb25fb2JqZWN0cyI6MTAwMDAwLCJhbGxvd2VkX2FzZHVfdHlwZV9pZHMiOlsxLDMsOV0sIm5vdF9hZnRlciI6bnVsbCwiY3VzdG9tZXJfaWQiOiJERU1PLUNVU1RPTUVSIn0=.REPLACE_WITH_BASE64_SIGNATURE_FROM_VENDOR=
+```
+
+## Vendor: generate keys and sign (offline only)
+
+Requires feature `vendor-tools`. **Do not ship** `iec60870-license-gen` or your
+private key to customers.
+
+```bash
+cargo run -p iec60870 --features vendor-tools --bin iec60870-license-gen -- keygen
+```
+
+Store `IEC60870_LICENSE_PRIVATE_HEX` offline. Put only
+`IEC60870_LICENSE_PUBLIC_HEX` (64 hex chars) into your product build:
+
+```bash
+# Windows
+set IEC60870_LICENSE_PUBLIC_HEX=<64 hex chars>
+cargo build -p iec60870 --release
+```
+
+Edit or copy [`license.payload.example.json`](license.payload.example.json), then sign:
+
+```bash
+cargo run -p iec60870 --features vendor-tools --bin iec60870-license-gen -- sign ^
+  --payload license.payload.example.json ^
+  --secret_hex <IEC60870_LICENSE_PRIVATE_HEX>
+```
+
+The tool prints the single-line token on stdout. Send that string to the customer.
+
+To print a sample payload JSON:
+
+```bash
+cargo run -p iec60870 --features vendor-tools --bin iec60870-license-gen -- sample-payload
+```
+
+## Customer: apply the token in your application
+
+1. Build or configure your binary with the vendor **public** key
+   (`IEC60870_LICENSE_PUBLIC_HEX` at compile time, or
+   `LicenseManager::with_public_key_hex` at runtime).
+2. On startup, load the token (file, env, or license server) and call
+   `LicenseManager::apply_license(&token)`.
+
+Example (env var name used in crate documentation):
+
+```rust
+use iec60870::LicenseManager;
+
+let license = LicenseManager::from_env_embedded();
+if let Ok(token) = std::env::var("IEC60870_LICENSE") {
+    license.apply_license(&token)?;
+}
+```
+
+Without a valid token, the library uses evaluation limits (see
+`RuntimeLimits::evaluation` in `crates/iec60870/src/limits.rs`).
+
+## Evaluation vs commercial
+
+| Tier | How | Typical limits |
+|------|-----|----------------|
+| Evaluation | No token / invalid token | 32 points, ASDU types `1` and `3` |
+| Commercial | Valid signed token | Limits from signed `LicensePayload` |
+
+Legal use of evaluation vs production deployments is governed by [`LICENSE`](LICENSE).

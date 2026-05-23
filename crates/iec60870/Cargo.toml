@@ -1,0 +1,90 @@
+[package]
+name = "iec60870"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "IEC 60870-5-101/104 protocol library (Rust) with optional commercial licensing"
+license-file = "../../LICENSE"
+readme = "../../README.md"
+
+[features]
+default = []
+# Offline license signing tools for the vendor (do not ship to customers).
+vendor-tools = ["dep:rand", "dep:hex", "dep:clap"]
+
+[dependencies]
+base64 = "0.22"
+chrono = { version = "0.4", features = ["serde"] }
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "1"
+ctrlc = "3.4"
+rand = { version = "0.8", optional = true }
+hex = { version = "0.4", optional = true }
+clap = { version = "4", features = ["derive"], optional = true }
+
+[dev-dependencies]
+hex = "0.4"
+rand = "0.8"
+
+[[bin]]
+name = "iec60870-license-gen"
+required-features = ["vendor-tools"]
+
+[[example]]
+name = "cs101_master_balanced"
+path = "examples/cs101_master_balanced/main.rs"
+
+[[example]]
+name = "cs101_master_unbalanced"
+path = "examples/cs101_master_unbalanced/main.rs"
+
+[[example]]
+name = "cs101_slave"
+path = "examples/cs101_slave/main.rs"
+
+[[example]]
+name = "cs101_slave_files"
+path = "examples/cs101_slave_files/main.rs"
+
+[[example]]
+name = "cs104_client"
+path = "examples/cs104_client/main.rs"
+
+[[example]]
+name = "cs104_client_async"
+path = "examples/cs104_client_async/main.rs"
+
+[[example]]
+name = "cs104_client_no_threads"
+path = "examples/cs104_client_no_threads/main.rs"
+
+[[example]]
+name = "cs104_redundancy_server"
+path = "examples/cs104_redundancy_server/main.rs"
+
+[[example]]
+name = "cs104_server"
+path = "examples/cs104_server/main.rs"
+
+[[example]]
+name = "cs104_server_files"
+path = "examples/cs104_server_files/main.rs"
+
+[[example]]
+name = "cs104_server_no_threads"
+path = "examples/cs104_server_no_threads/main.rs"
+
+[[example]]
+name = "multi_client_server"
+path = "examples/multi_client_server/main.rs"
+
+[[example]]
+name = "tls_client"
+path = "examples/tls_client/main.rs"
+
+[[example]]
+name = "tls_server"
+path = "examples/tls_server/main.rs"

@@ -1,0 +1,39 @@
+PROPRIETARY LICENSE
+
+Copyright (c) 2026 Core Embedded Labs. All rights reserved.
+
+1. Grant
+   Subject to payment of applicable fees and acceptance of this agreement,
+   Core Embedded Labs ("Licensor") grants you ("Licensee") a non-exclusive,
+   non-transferable license to use the accompanying software ("Software")
+   solely as integrated into Licensee's applications in object or source
+   form as expressly licensed in an order or quotation.
+
+2. Restrictions
+   Licensee shall not: (a) distribute, sell, rent, or sublicense the
+   Software except as part of Licensee's authorized applications; (b) use
+   the Software to develop a competing protocol stack for commercial
+   redistribution without Licensor's prior written consent; (c) remove or
+   alter proprietary notices; (d) reverse engineer except where mandatory
+   law permits.
+
+3. Evaluation
+   Without a valid commercial license key issued by Licensor, the Software
+   may operate only within technical limits (for example: maximum number of
+   information objects and permitted ASDU types) enforced by the Software.
+   Developers may freely explore and evaluate the Software for commercial
+   purposes, including internal prototyping, technical due diligence, and
+   pre-production assessment, subject to these technical limits and the
+   restrictions in Section 2. Such evaluation does not grant production,
+   distribution, or sublicensing rights unless expressly agreed in writing.
+
+4. Warranty disclaimer
+   THE SOFTWARE IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND.
+
+5. Limitation of liability
+   TO THE MAXIMUM EXTENT PERMITTED BY LAW, LICENSOR SHALL NOT BE LIABLE FOR
+   ANY INDIRECT OR CONSEQUENTIAL DAMAGES.
+
+6. Contact
+   For commercial licensing, production use, and other commercial inquiries,
+   contact: hamzamehboob103@gmail.com

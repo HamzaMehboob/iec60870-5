@@ -1,0 +1,6 @@
+{
+  "max_information_objects": 100000,
+  "allowed_asdu_type_ids": [1, 3, 9, 11, 13, 15],
+  "not_after": null,
+  "customer_id": "DEMO-CUSTOMER"
+}

@@ -1,0 +1,9 @@
+/target
+**/target
+*.pdb
+.env
+*.license
+!examples/**/*.license
+.venv
+*.pem
+vendor-keys/

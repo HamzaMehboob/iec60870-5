@@ -1,0 +1,33 @@
+APDU (Short): U { function: 7 }
+<- STARTDT act, -> STARTDT con
+APDU (Short): S { recv_seq: 1 }
+APDU (Short): S { recv_seq: 3 }
+APDU (Short): S { recv_seq: 5 }
+APDU (Short): I { send_seq: 0, recv_seq: 5, asdu: [100, 1, 6, 0, 1, 0, 0, 0, 0, 20] }
+-> S-ACK N(R)=1 (for N(S)=0)
+APDU (Short): S { recv_seq: 7 }
+APDU (Short): S { recv_seq: 9 }
+APDU (Short): S { recv_seq: 11 }
+APDU (Short): S { recv_seq: 13 }
+APDU (Short): U { function: 7 }
+<- STARTDT act, -> STARTDT con
+APDU (Short): S { recv_seq: 1 }
+APDU (Short): S { recv_seq: 3 }
+APDU (Short): S { recv_seq: 5 }
+APDU (Short): I { send_seq: 0, recv_seq: 5, asdu: [100, 1, 6, 0, 1, 0, 0, 0, 0, 20] }
+-> S-ACK N(R)=1 (for N(S)=0)
+APDU (Short): S { recv_seq: 7 }
+APDU (Short): S { recv_seq: 9 }
+APDU (Short): S { recv_seq: 11 }
+APDU (Short): S { recv_seq: 13 }
+APDU (Short): U { function: 7 }
+<- STARTDT act, -> STARTDT con
+APDU (Short): S { recv_seq: 1 }
+APDU (Short): S { recv_seq: 3 }
+APDU (Short): S { recv_seq: 5 }
+APDU (Short): I { send_seq: 0, recv_seq: 5, asdu: [100, 1, 6, 0, 1, 0, 0, 0, 0, 20] }
+-> S-ACK N(R)=1 (for N(S)=0)
+APDU (Short): S { recv_seq: 7 }
+APDU (Short): S { recv_seq: 9 }
+APDU (Short): S { recv_seq: 11 }
+APDU (Short): S { recv_seq: 13 }
